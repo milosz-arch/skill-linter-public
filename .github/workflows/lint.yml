@@ -1,0 +1,27 @@
+name: Lint skills
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  skill-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Run Skill Linter on the deliberately flawed fixture
+        run: |
+          code=0
+          python3 skill_linter.py tests/fixtures/repo/ --json lint-report.json || code=$?
+          test "$code" -eq 1
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report
+          path: lint-report.json

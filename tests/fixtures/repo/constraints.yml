@@ -1,0 +1,5 @@
+# parameter catalog — names and units, no canonical values
+outreach.dm.length:      { unit: words, note: "short DM" }
+outreach.inmail.length:  { unit: words, note: "InMail with JD" }
+jd.length:
+  unit: pages
